@@ -1,0 +1,3 @@
+spring:
+  application:
+    name: big8-account
