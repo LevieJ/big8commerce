@@ -7,7 +7,7 @@ spring:
         - id: auth
           uri: lb://big8-auth
           predicates:
-            - Path=/auth/**
+            - Path=/v1/auth/**
 server:
   port: 8080
 eureka:
