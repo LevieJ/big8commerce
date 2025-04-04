@@ -1,0 +1,46 @@
+# Use root/example as user/password credentials
+version: '3.1'
+
+services:
+
+  db:
+    image: mysql:8.0
+    container_name: mysql
+    restart: always
+    ports:
+       - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: password123
+    volumes:
+      - C:\docker\mount\mysql:/var/lib/mysql
+  big8-service-registry:
+    build:
+      context: ../../service-registry
+      dockerfile: dockerfile
+    image: big8commerce/big8-service-registry
+    container_name: big8-service-registry
+    restart: always
+    ports:
+      - "8761:8761"
+  big8-api-gateway:
+    build:
+      context: ../../api-gateway
+      dockerfile: dockerfile
+    image: big8commerce/big8-api-gateway
+    container_name: big8-api-gateway
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://big8-service-registry:8761/eureka/
+  big8-auth:
+    build:
+      context: ../../auth
+      dockerfile: dockerfile
+    image: big8commerce/big8-auth
+    container_name: big8-auth
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://big8-service-registry:8761/eureka/
