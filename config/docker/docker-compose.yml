@@ -44,3 +44,12 @@ services:
       - "8081:8081"
     environment:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://big8-service-registry:8761/eureka/
+  ng-big-8-commerce:
+    build:
+      context: ../../ng-big-8-commerce
+      dockerfile: dockerfile
+    image: big8commerce/ng-big-8-commerce
+    container_name: ng-big-8-commerce
+    restart: always
+    ports:
+      - "4200:80"
