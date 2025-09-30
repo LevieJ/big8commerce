@@ -1,4 +1,4 @@
-package com.big8commerce.auth.service;
+package com.big8commerce.auth.service.impl;
 
 import com.big8commerce.model.entity.User;
 import com.big8commerce.model.repository.UserRepository;
@@ -10,11 +10,11 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 
 @Service
-public class UserService implements UserDetailsService {
+public class UserDetailServiceImpl implements UserDetailsService {
 
     private final UserRepository userRepository;
 
-    public UserService(UserRepository userRepository) {
+    public UserDetailServiceImpl(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 

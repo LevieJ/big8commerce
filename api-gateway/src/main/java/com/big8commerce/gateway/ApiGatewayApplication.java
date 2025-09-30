@@ -4,7 +4,9 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {"com.big8commerce.gateway",
+		"com.big8commerce.model",
+		"com.big8commerce.core"})
 @EnableDiscoveryClient
 public class ApiGatewayApplication {
 

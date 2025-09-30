@@ -39,7 +39,17 @@
 		<dependency>
 			<groupId>com.big8commerce</groupId>
 			<artifactId>big8-model</artifactId>
-			<version>0.0.2</version>
+			<version>0.0.1</version>
+		</dependency>
+		<dependency>
+			<groupId>com.big8commerce</groupId>
+			<artifactId>big8-core</artifactId>
+			<version>0.0.1</version>
+		</dependency>
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
 		</dependency>
 	</dependencies>
 	<dependencyManagement>
@@ -54,13 +64,6 @@
 		</dependencies>
 	</dependencyManagement>
 
-	<build>
-		<plugins>
-			<plugin>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
-			</plugin>
-		</plugins>
-	</build>
+
 
 </project>

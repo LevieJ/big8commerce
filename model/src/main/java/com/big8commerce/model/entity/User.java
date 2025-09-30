@@ -3,6 +3,8 @@ package com.big8commerce.model.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.Date;
+
 @Table(name = "user")
 @Entity
 @Data
@@ -30,5 +32,8 @@ public class User {
 
     @Column(name = "email")
     private String email;
+
+    @Column(name = "logout_at")
+    private Date logoutAt;
 
 }

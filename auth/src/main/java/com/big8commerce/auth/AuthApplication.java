@@ -4,7 +4,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {"com.big8commerce.auth","com.big8commerce.model", "com.big8commerce.core"})
 @EnableDiscoveryClient
 public class AuthApplication {
 
