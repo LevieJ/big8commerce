@@ -1,0 +1,17 @@
+<div class=" m-5">
+  <h2 class="mb-3">Product List</h2>
+
+  
+
+  <!-- Export Buttons -->
+  <div class="mb-3">
+    <button class="btn btn-outline-primary me-2" (click)="exportCSV()">Export CSV</button>
+    <button class="btn btn-outline-secondary" (click)="exportJSON()">Export JSON</button>
+  </div>
+
+  <!-- Product Table -->
+  <app-product-table [products]="products" 
+                       (update)="onUpdateProduct($event)"
+                       (delete)="onDeleteProduct($event)">
+                       </app-product-table >
+</div>
