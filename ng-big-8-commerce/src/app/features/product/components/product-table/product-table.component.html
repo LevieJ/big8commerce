@@ -1,0 +1,44 @@
+
+
+  <!-- Product Table -->
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price (₱)</th>
+        <th>Stock</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{ p.id }}</td>
+        <td *ngIf="selectedProduct?.id !== p.id">{{ p.name }}</td>
+        <td *ngIf="selectedProduct?.id === p.id">
+          <input [(ngModel)]="selectedProduct!.name" class="form-control" />
+        </td>
+
+        <td *ngIf="selectedProduct?.id !== p.id">{{ p.price }}</td>
+        <td *ngIf="selectedProduct?.id === p.id">
+          <input [(ngModel)]="selectedProduct!.price" class="form-control" type="number" />
+        </td>
+
+        <td *ngIf="selectedProduct?.id !== p.id">{{ p.stock }}</td>
+        <td *ngIf="selectedProduct?.id === p.id">
+          <input [(ngModel)]="selectedProduct!.stock" class="form-control" type="number" />
+        </td>
+
+        <td>
+          <ng-container *ngIf="selectedProduct?.id !== p.id">
+            <button class="btn btn-sm btn-primary me-2" (click)="editProduct(p)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteProduct(p.id)">Delete</button>
+          </ng-container>
+          <ng-container *ngIf="selectedProduct?.id === p.id">
+            <button class="btn btn-sm btn-success me-2" (click)="updateProduct()">Save</button>
+            <button class="btn btn-sm btn-secondary" (click)="selectedProduct = null">Cancel</button>
+          </ng-container>
+        </td>
+      </tr>
+    </tbody>
+  </table>
