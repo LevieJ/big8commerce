@@ -8,6 +8,21 @@ spring:
           uri: lb://big8-auth
           predicates:
             - Path=/v1/auth/**
+        - id: account
+          uri: lb://big8-account
+          predicates:
+            - Path=/v1/account/**
+  main:
+      web-application-type: reactive
+  jpa:
+    #  hibernate:
+    #   ddl-auto: update
+    show-sql: true
+  datasource:
+    url: jdbc:mysql://localhost:3306/big8commerce
+    username: root
+    password: password123
+    driver-class-name: com.mysql.cj.jdbc.Driver
 server:
   port: 8080
 eureka:
@@ -16,3 +31,6 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
   instance:
     preferIpAddress: true
+security:
+  jwt:
+    secret-key: 3cfa76ef14937c1c0ea519f8fc057a80fcd04a7420f8e8bcd0a7567c272e007b
